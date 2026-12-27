@@ -1,76 +1,120 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday My Love 🎂</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <!-- Name Input Section -->
-  <div class="name-input-section">
-    <div class="name-input-container">
-      <label for="nameInput" style="display: block, font-family: 'Playfair Display', serif, font-size: 1.2rem, color: #2D3436, margin-bottom: 8px, font-weight: bold">Masukkan nama orang yang sayang:</label>
-      <input type="text" id="nameInput" placeholder="Contoh: Raka" style="width: 100%, padding: 12px, font-size: 1rem, border: 2px solid #FFB6C1, border-radius: 25px, margin-top: 8px, outline: none, transition: border-color 0.3s">
-      <button id="setNameBtn" style="margin-top: 12px, padding: 10px 20px, background: linear-gradient(135deg, #FF69B4, #FFD700), color: white, border: none, border-radius: 25px, font-family: 'Playfair Display', serif, font-size: 1rem, cursor: pointer, transition: transform 0.2s" onclick="setUserName()">Set Nama</button>
-    </div>
+  <!-- Latar kado berjatuhan -->
+  <div class="gift-layer" aria-hidden="true">
+    <div class="gift-box">🎁</div>
+    <div class="gift-box">🎀</div>
+    <div class="gift-box">🎁</div>
+    <div class="gift-box">🎀</div>
+    <div class="gift-box">🎁</div>
+    <div class="gift-box">🎀</div>
+    <div class="gift-box">🎁</div>
+    <div class="gift-box">🎀</div>
+    <div class="gift-box">🎁</div>
+    <div class="gift-box">🎀</div>
   </div>
 
-  <!-- Falling Gift Boxes Background -->
-  <div class="gift-box" id="gift-1"></div>
-  <div class="gift-box" id="gift-2"></div>
-  <div class="gift-box" id="gift-3"></div>
-  <div class="gift-box" id="gift-4"></div>
-  <div class="gift-box" id="gift-5"></div>
-
-  <!-- Music Player -->
-  <div class="music-player" id="musicPlayer">
-    <button class="music-btn" id="playPauseBtn" aria-label="Play music">🎵</button>
-    <button class="music-btn" id="muteBtn" aria-label="Mute music">🔇</button>
+  <!-- Kontrol musik latar ("About You" di ./assets/about-you.mp3) -->
+  <div id="musicPlayer" class="music-player" aria-label="Kontrol musik latar">
+    <span class="music-title">About You</span>
+    <button id="playPauseBtn" type="button" class="music-btn" aria-label="Putar atau jeda musik">
+      ▶️
+    </button>
+    <button id="muteBtn" type="button" class="music-btn" aria-label="Bisukan atau nyalakan suara">
+      🔊
+    </button>
   </div>
 
-  <!-- Main Content -->
   <main class="container">
-    <!-- Romantic Quote -->
-    <section class="romantic-quote">
-      <p>"Kau adalah lagu terindah yang pernah kuketahui, dan setiap ada kamu aku selalu bahagia sampai saat ini, <span id="nameInQuote"></span>."</p>
+    <!-- Input nama (opsional) -->
+    <section class="name-input-section">
+      <form id="nameForm" class="name-form">
+        <label for="nameInput" class="name-label">Nama panggilan</label>
+        <div class="name-row">
+          <input
+            id="nameInput"
+            type="text"
+            class="name-input"
+            placeholder="Tulis nama di sini..."
+            autocomplete="off"
+          />
+          <button type="submit" class="primary-btn">Simpan</button>
+        </div>
+      </form>
     </section>
 
-    <!-- Photo Gallery -->
-    <section class="photo-gallery" id="photoGallery">
+    <!-- Ucapan pembuka & romantis -->
+    <section class="hero">
+      <p class="eyebrow">Selamat Ulang Tahun</p>
+      <h1 class="main-title">Selamat Ulang Tahun, <span id="nameInQuote">Sayang</span></h1>
+      <p class="romantic-message">
+        Di hari istimewa ini, aku cuma mau bilang betapa berartinya kamu buat aku. Setiap hari bersamamu selalu bikin hidup terasa lebih hangat, penuh tawa, dan lebih berwarna. Semoga di usia yang baru ini semua hal baik selalu menyertaimu.
+      </p>
+    </section>
+
+    <!-- Galeri 4 foto -->
+    <section class="gallery-section">
+      <h2 class="section-title">Empat Kenangan Favorit</h2>
+      <p class="section-subtitle">Klik salah satu foto untuk melihat catatan kecilnya.</p>
+
       <div class="gallery-grid">
-        <figure class="gallery-item" data-caption="Foto kita di Pulau Pari">
-          <img src="assets/foto1.jpg" alt="Foto kita di Pulau Pari" loading="lazy">
+        <figure class="gallery-item" data-caption="Momen sederhana yang selalu bikin aku senyum tiap kali ingat.">
+          <img src="./assets/foto1.jpg" alt="Foto kenangan 1" loading="lazy" />
+          <figcaption>Kenangan 1</figcaption>
         </figure>
-        <figure class="gallery-item" data-caption="Together in Jakarta">
-          <img src="assets/foto2.jpg" alt="Together in Jakarta" loading="lazy">
+
+        <figure class="gallery-item" data-caption="Terima kasih sudah selalu ada dan nemenin langkahku sampai sekarang.">
+          <img src="./assets/foto2.jpg" alt="Foto kenangan 2" loading="lazy" />
+          <figcaption>Kenangan 2</figcaption>
         </figure>
-        <figure class="gallery-item" data-caption="Candlelight dinner">
-          <img src="assets/foto3.jpg" alt="Candlelight dinner" loading="lazy">
+
+        <figure class="gallery-item" data-caption="Salah satu hari paling seru karena ada kamu di sampingku.">
+          <img src="./assets/foto3.jpg" alt="Foto kenangan 3" loading="lazy" />
+          <figcaption>Kenangan 3</figcaption>
         </figure>
-        <figure class="gallery-item" data-caption="Sunset moment">
-          <img src="assets/foto4.jpg" alt="Sunset moment" loading="lazy">
+
+        <figure class="gallery-item" data-caption="Semoga masih banyak foto dan cerita indah lainnya ke depan.">
+          <img src="./assets/foto4.jpg" alt="Foto kenangan 4" loading="lazy" />
+          <figcaption>Kenangan 4</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Surprise Card -->
-    <section class="surprise-card" id="surpriseCard">
-      <button class="surprise-btn" aria-label="Open surprise">🎁</button>
+    <!-- Tombol pembuka pertanyaan akhir -->
+    <section class="surprise-section">
+      <button type="button" class="surprise-btn primary-btn">
+        Lanjut ke Pesan Terakhir
+      </button>
     </section>
 
-    <!-- Final Question -->
-    <section class="final-question" id="finalQuestion">
-      <h2>Kamu sayang sama aku ga?</h2>
-      <div class="buttons">
-        <button class="btn btn-yes" id="btnYes">Iya</button>
-        <button class="btn btn-no" id="btnNo">Tidak</button>
+    <!-- Pertanyaan akhir -->
+    <section id="finalQuestion" class="final-question" style="display: none;">
+      <h2 class="question-heading">kamu sayang sama aku ga?</h2>
+      <div class="choice-buttons">
+        <button id="btnYes" type="button" class="btn-yes">iya</button>
+        <button id="btnNo" type="button" class="btn-no">tidak</button>
       </div>
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <!-- Modal zoom foto -->
+  <div class="modal" style="display: none;" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <img class="modal-img" src="" alt="" />
+  </div>
+
+  <script src="./script.js"></script>
 </body>
 </html>
