@@ -7,16 +7,427 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./style.css" />
+  <style>
+    :root {
+      --grad-1: #fff5f8;
+      --grad-2: #ffe8f0;
+      --grad-3: #fff8eb;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --pink: #d85b86;
+      --pink-hover: #be4670;
+      --blush: #fce4ec;
+      --gold: #c49b52;
+      --text: #2f2a2c;
+      --muted: #6c5f64;
+      --border: #f2dce4;
+      --shadow: 0 14px 32px rgba(216, 91, 134, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(150deg, var(--grad-1) 0%, var(--grad-2) 52%, var(--grad-3) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Kado berjatuhan */
+    .gift-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .gift-box {
+      position: absolute;
+      top: -45px;
+      left: var(--start-left, 50%);
+      font-size: 20px;
+      opacity: 0.6;
+      animation: giftFall 8s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes giftFall {
+      0% {
+        transform: translateY(-45px) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.65;
+      }
+      88% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(108vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Gerbang nama di awal */
+    .intro-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(150deg, #fff5f8 0%, #ffe8f0 52%, #fff8eb 100%);
+    }
+
+    .intro-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .intro-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .intro-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff9fb;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .intro-input:focus {
+      border-color: var(--pink);
+    }
+
+    /* Kontrol musik */
+    .music-player {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .music-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .music-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff9fb;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    /* Konten utama */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 88px 18px 96px;
+      display: none;
+      flex-direction: column;
+      gap: 52px;
+    }
+
+    .hero {
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .main-title,
+    .section-title,
+    .question-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    .main-title {
+      font-size: clamp(2.1rem, 5.5vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .romantic-message {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Kartu foto geser */
+    .gallery-section {
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .slider-wrapper {
+      max-width: 420px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 22px;
+    }
+
+    .card-track {
+      display: flex;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .card-track:active {
+      cursor: grabbing;
+    }
+
+    .gallery-item {
+      flex: 0 0 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 12px 12px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      background: var(--blush);
+      margin-bottom: 12px;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .gallery-item figcaption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.18rem;
+    }
+
+    .slider-controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .slider-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: #e5c8d2;
+      cursor: pointer;
+    }
+
+    .slider-dot.active {
+      background: var(--pink);
+      transform: scale(1.25);
+    }
+
+    .primary-btn {
+      background: var(--pink);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(216, 91, 134, 0.28);
+    }
+
+    .primary-btn:hover {
+      background: var(--pink-hover);
+    }
+
+    .full-btn {
+      width: 100%;
+    }
+
+    .surprise-section {
+      text-align: center;
+    }
+
+    /* Pertanyaan akhir */
+    .final-question {
+      display: none;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-heading {
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+      margin-bottom: 24px;
+    }
+
+    .choice-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      min-height: 110px;
+    }
+
+    .btn-yes,
+    .btn-no {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 30px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-yes {
+      background: var(--pink);
+      color: #ffffff;
+    }
+
+    .btn-no {
+      background: #f3ecee;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Modal zoom foto */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      background: rgba(47, 42, 44, 0.72);
+    }
+
+    .modal-img {
+      max-width: 92vw;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #ffffff;
+    }
+
+    .modal-caption {
+      max-width: 500px;
+      background: #ffffff;
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .music-title {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!-- Latar kado berjatuhan -->
   <div class="gift-layer" aria-hidden="true">
-    <div class="gift-box">🎁</div>
-    <div class="gift-box">🎀</div>
     <div class="gift-box">🎁</div>
     <div class="gift-box">🎀</div>
     <div class="gift-box">🎁</div>
@@ -27,7 +438,7 @@
     <div class="gift-box">🎀</div>
   </div>
 
-  <!-- Layar pembuka: wajib isi nama dulu -->
+  <!-- Layar awal: isi nama dulu -->
   <div id="introGate" class="intro-gate">
     <form id="introNameForm" class="intro-card">
       <p class="eyebrow">Sebelum Mulai</p>
@@ -45,19 +456,15 @@
     </form>
   </div>
 
-  <!-- Kontrol musik latar ("About You") -->
-  <div id="musicPlayer" class="music-player" aria-label="Kontrol musik latar">
+  <!-- Kontrol musik -->
+  <div id="musicPlayer" class="music-player">
     <span class="music-title">About You</span>
-    <button id="playPauseBtn" type="button" class="music-btn" aria-label="Putar atau jeda musik">
-      ▶️
-    </button>
-    <button id="muteBtn" type="button" class="music-btn" aria-label="Bisukan atau nyalakan suara">
-      🔊
-    </button>
+    <button id="playPauseBtn" type="button" class="music-btn" aria-label="Putar atau jeda">▶️</button>
+    <button id="muteBtn" type="button" class="music-btn" aria-label="Bisukan atau nyalakan">🔊</button>
   </div>
 
-  <!-- Halaman utama (terbuka setelah nama dimasukkan) -->
-  <main id="mainContent" class="container" style="display: none;">
+  <!-- Konten utama -->
+  <main id="mainContent" class="container">
     <section class="hero">
       <p class="eyebrow">Selamat Ulang Tahun</p>
       <h2 class="main-title">Selamat Ulang Tahun, <span id="nameInQuote">Sayang</span></h2>
@@ -66,7 +473,6 @@
       </p>
     </section>
 
-    <!-- Kartu foto yang bisa digeser -->
     <section class="gallery-section">
       <h2 class="section-title">Empat Kenangan Favorit</h2>
       <p class="section-subtitle">Geser kartu ke kiri atau kanan, atau klik kartu untuk memperbesar.</p>
@@ -74,43 +480,36 @@
       <div class="slider-wrapper">
         <div id="cardTrack" class="card-track">
           <figure class="gallery-item" data-caption="Momen sederhana yang selalu bikin aku senyum tiap kali ingat.">
-            <img src="./assets/foto1.jpg" alt="Foto kenangan 1" loading="lazy" />
+            <img src="./assets/foto1.jpg" alt="Foto kenangan 1" />
             <figcaption>Kenangan 1</figcaption>
           </figure>
-
           <figure class="gallery-item" data-caption="Terima kasih sudah selalu ada dan nemenin langkahku sampai sekarang.">
-            <img src="./assets/foto2.jpg" alt="Foto kenangan 2" loading="lazy" />
+            <img src="./assets/foto2.jpg" alt="Foto kenangan 2" />
             <figcaption>Kenangan 2</figcaption>
           </figure>
-
           <figure class="gallery-item" data-caption="Salah satu hari paling seru karena ada kamu di sampingku.">
-            <img src="./assets/foto3.jpg" alt="Foto kenangan 3" loading="lazy" />
+            <img src="./assets/foto3.jpg" alt="Foto kenangan 3" />
             <figcaption>Kenangan 3</figcaption>
           </figure>
-
           <figure class="gallery-item" data-caption="Semoga masih banyak foto dan cerita indah lainnya ke depan.">
-            <img src="./assets/foto4.jpg" alt="Foto kenangan 4" loading="lazy" />
+            <img src="./assets/foto4.jpg" alt="Foto kenangan 4" />
             <figcaption>Kenangan 4</figcaption>
           </figure>
         </div>
 
         <div class="slider-controls">
-          <button id="prevCardBtn" type="button" class="nav-btn" aria-label="Kartu sebelumnya">←</button>
-          <div id="sliderDots" class="slider-dots" aria-label="Indikator kartu"></div>
-          <button id="nextCardBtn" type="button" class="nav-btn" aria-label="Kartu berikutnya">→</button>
+          <button id="prevCardBtn" type="button" class="nav-btn" aria-label="Sebelumnya">←</button>
+          <div id="sliderDots" class="slider-dots"></div>
+          <button id="nextCardBtn" type="button" class="nav-btn" aria-label="Berikutnya">→</button>
         </div>
       </div>
     </section>
 
-    <!-- Tombol pembuka pertanyaan akhir -->
     <section class="surprise-section">
-      <button type="button" class="surprise-btn primary-btn">
-        Lanjut ke Pesan Terakhir
-      </button>
+      <button id="surpriseBtn" type="button" class="primary-btn">Lanjut ke Pesan Terakhir</button>
     </section>
 
-    <!-- Pertanyaan akhir -->
-    <section id="finalQuestion" class="final-question" style="display: none;">
+    <section id="finalQuestion" class="final-question">
       <h2 class="question-heading">kamu sayang sama aku ga?</h2>
       <div class="choice-buttons">
         <button id="btnYes" type="button" class="btn-yes">iya</button>
@@ -119,11 +518,221 @@
     </section>
   </main>
 
-  <!-- Modal zoom foto -->
-  <div class="modal" style="display: none;" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
-    <img class="modal-img" src="" alt="" />
+  <div id="photoModal" class="modal">
+    <img id="modalImg" class="modal-img" src="" alt="" />
+    <div id="modalCaption" class="modal-caption"></div>
   </div>
 
-  <script src="./script.js"></script>
-</body>
-</html>
+  <script>
+    (function () {
+      const audio = new Audio('./assets/about-you.mp3');
+      audio.loop = true;
+      audio.preload = 'auto';
+
+      let isPlaying = false;
+      let isMuted = false;
+
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const muteBtn = document.getElementById('muteBtn');
+
+      function syncAudioButtons() {
+        playPauseBtn.textContent = isPlaying ? '⏸️' : '▶️';
+        muteBtn.textContent = isMuted ? '🔇' : '🔊';
+      }
+
+      function startAudio() {
+        audio.play().then(() => {
+          isPlaying = true;
+          syncAudioButtons();
+        }).catch(() => {
+          isPlaying = false;
+          syncAudioButtons();
+        });
+      }
+
+      playPauseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+          startAudio();
+        } else {
+          audio.pause();
+          isPlaying = false;
+          syncAudioButtons();
+        }
+      });
+
+      muteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isMuted = !isMuted;
+        audio.muted = isMuted;
+        syncAudioButtons();
+      });
+
+      // Kado berjatuhan
+      const colors = ['#FFB6C1', '#FF69B4', '#FFD700', '#F4A4B8', '#FFE4E1'];
+      document.querySelectorAll('.gift-box').forEach((box, idx) => {
+        box.style.color = colors[idx % colors.length];
+        box.style.setProperty('--start-left', `${Math.random() * 88 + 4}%`);
+        box.style.animationDuration = `${Math.random() * 4 + 6}s`;
+        box.style.animationDelay = `-${Math.random() * 4}s`;
+      });
+
+      // Gerbang nama
+      const introGate = document.getElementById('introGate');
+      const introForm = document.getElementById('introNameForm');
+      const introInput = document.getElementById('introNameInput');
+      const mainContent = document.getElementById('mainContent');
+      const nameInQuote = document.getElementById('nameInQuote');
+
+      let currentUserName = 'Sayang';
+
+      introForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = introInput.value.trim();
+        if (!val) return;
+        currentUserName = val;
+        nameInQuote.textContent = val;
+        introGate.style.display = 'none';
+        mainContent.style.display = 'flex';
+        startAudio();
+      });
+
+      // Slider kartu foto
+      const track = document.getElementById('cardTrack');
+      const slides = Array.from(track.children);
+      const prevBtn = document.getElementById('prevCardBtn');
+      const nextBtn = document.getElementById('nextCardBtn');
+      const dotsWrap = document.getElementById('sliderDots');
+
+      let currentIdx = 0;
+      let startX = 0;
+      let deltaX = 0;
+      let dragging = false;
+      let moved = 0;
+
+      const dots = slides.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slider-dot';
+        b.addEventListener('click', () => goSlide(i));
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      function renderSlide() {
+        track.style.transform = `translateX(-${currentIdx * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentIdx));
+      }
+
+      function goSlide(i) {
+        currentIdx = (i + slides.length) % slides.length;
+        renderSlide();
+      }
+
+      prevBtn.addEventListener('click', () => goSlide(currentIdx - 1));
+      nextBtn.addEventListener('click', () => goSlide(currentIdx + 1));
+
+      track.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        startX = e.clientX;
+        deltaX = 0;
+        moved = 0;
+        track.style.transition = 'none';
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        deltaX = e.clientX - startX;
+        moved = Math.max(moved, Math.abs(deltaX));
+        const w = track.clientWidth || 1;
+        track.style.transform = `translateX(${-(currentIdx * 100) + (deltaX / w) * 100}%)`;
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        track.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+        if (deltaX < -50) goSlide(currentIdx + 1);
+        else if (deltaX > 50) goSlide(currentIdx - 1);
+        else renderSlide();
+
+        if (moved > 12) {
+          track.dataset.swiped = '1';
+          setTimeout(() => delete track.dataset.swiped, 60);
+        }
+      });
+
+      renderSlide();
+
+      // Modal zoom
+      const modal = document.getElementById('photoModal');
+      const modalImg = document.getElementById('modalImg');
+      const modalCaption = document.getElementById('modalCaption');
+
+      slides.forEach((item) => {
+        item.addEventListener('click', () => {
+          if (track.dataset.swiped === '1') return;
+          const img = item.querySelector('img');
+          modalImg.src = img.currentSrc || img.src;
+          modalCaption.textContent = item.dataset.caption || '';
+          modal.style.display = 'flex';
+        });
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+
+      // Kejutan & pertanyaan akhir
+      const surpriseBtn = document.getElementById('surpriseBtn');
+      const finalQuestion = document.getElementById('finalQuestion');
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+
+      surpriseBtn.addEventListener('click', () => {
+        surpriseBtn.parentElement.style.display = 'none';
+        finalQuestion.style.display = 'block';
+        finalQuestion.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      let noCount = 0;
+      let yesSize = 16;
+      let yesPadV = 13;
+      let yesPadH = 30;
+      let noSize = 16;
+
+      const noLabels = [
+        'tidak',
+        'masa tidak? 🥺',
+        'coba klik yang iya dong',
+        'tombol iya makin gede tuh!',
+        'udah nggak bisa nolak lagi 😝',
+        'tinggal pencet iya ya sayang'
+      ];
+
+      btnNo.addEventListener('click', () => {
+        noCount += 1;
+        yesSize = Math.min(54, yesSize + 7);
+        yesPadV = Math.min(42, yesPadV + 6);
+        yesPadH = Math.min(92, yesPadH + 14);
+        noSize = Math.max(10, noSize - 1);
+
+        btnYes.style.fontSize = `${yesSize}px`;
+        btnYes.style.padding = `${yesPadV}px ${yesPadH}px`;
+        btnNo.style.fontSize = `${noSize}px`;
+        btnNo.textContent = noLabels[Math.min(noCount, noLabels.length - 1)];
+
+        if (noCount >= 6) {
+          btnNo.style.display = 'none';
+        }
+      });
+
+      function launchConfetti() {
+        const canvas = document.createElement('canvas');
+        canvas.style.position = 'fixed';
+        canvas.style.inset = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.pointerEven
