@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -18,11 +18,11 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Quicksand', sans-serif;
       background: linear-gradient(150deg, #fff5f8 0%, #ffe8f0 52%, #fff8eb 100%);
       background-attachment: fixed;
-      color: #2f2a2c;
-      line-height: 1.7;
+      color: #362c30;
+      line-height: 1.75;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -66,50 +66,58 @@
 
     .intro-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: #ffffff;
       border: 1px solid #f2dce4;
-      border-radius: 24px;
-      padding: 32px 24px;
+      border-radius: 26px;
+      padding: 34px 24px;
       text-align: center;
       box-shadow: 0 14px 32px rgba(216, 91, 134, 0.14);
     }
 
-    .eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #c49b52;
-      margin-bottom: 8px;
+    .script-tag {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: #d85b86;
+      line-height: 1.1;
+      margin-bottom: 4px;
     }
 
-    h1, h2 {
-      font-family: 'Cormorant Garamond', serif;
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
       font-weight: 600;
     }
 
     .intro-card h1 {
-      font-size: 2.1rem;
+      font-size: 1.95rem;
       margin-bottom: 8px;
     }
 
     .intro-card p {
-      color: #6c5f64;
-      font-size: 0.94rem;
+      color: #6f6066;
+      font-size: 0.95rem;
       margin-bottom: 18px;
     }
 
-    #introNameInput {
+    .text-input {
       width: 100%;
       padding: 12px 16px;
-      border-radius: 999px;
+      border-radius: 18px;
       border: 1px solid #f2dce4;
       background: #fff9fb;
-      font-family: inherit;
+      color: #362c30;
+      font-family: 'Quicksand', sans-serif;
       font-size: 1rem;
-      text-align: center;
       outline: none;
+    }
+
+    .text-input:focus {
+      border-color: #d85b86;
+    }
+
+    #introNameInput {
+      border-radius: 999px;
+      text-align: center;
       margin-bottom: 14px;
     }
 
@@ -119,8 +127,8 @@
       border: none;
       border-radius: 999px;
       padding: 13px 26px;
-      font-family: inherit;
-      font-size: 0.96rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(216, 91, 134, 0.28);
@@ -163,36 +171,100 @@
       z-index: 2;
       max-width: 700px;
       margin: 0 auto;
-      padding: 80px 18px 90px;
+      padding: 80px 18px 96px;
       flex-direction: column;
-      gap: 44px;
+      gap: 36px;
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid #f2dce4;
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 30px 22px;
       text-align: center;
       box-shadow: 0 14px 32px rgba(216, 91, 134, 0.14);
     }
 
     .card h2 {
-      font-size: 2rem;
+      font-size: clamp(1.7rem, 4.5vw, 2.2rem);
       margin-bottom: 12px;
     }
 
     .pesan {
       color: #5c5055;
-      font-size: 0.97rem;
+      font-size: 0.98rem;
     }
 
-    /* Slider Foto */
+    /* Kotak Pertanyaan Interaktif */
+    .step-box {
+      display: none;
+    }
+
+    .step-box.active {
+      display: block;
+    }
+
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+      min-height: 92px;
+    }
+
+    .btn-yes {
+      background: #d85b86;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-no {
+      background: #f3ecee;
+      color: #6c5f64;
+      border: 1px solid #f2dce4;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dream-display {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: #fff6f9;
+      border: 1px dashed #e9b9ca;
+      color: #7c3550;
+      font-style: italic;
+      display: none;
+    }
+
+    /* Slider Foto Romantis dengan Bunga */
+    #gallerySection {
+      display: none;
+    }
+
+    .flower-decor {
+      font-size: 1.35rem;
+      letter-spacing: 6px;
+      margin-bottom: 6px;
+    }
+
     .slider-wrap {
-      max-width: 400px;
+      max-width: 410px;
       margin: 18px auto 0;
       overflow: hidden;
-      border-radius: 20px;
+      border-radius: 22px;
     }
 
     .track {
@@ -202,27 +274,42 @@
     }
 
     .slide {
+      position: relative;
       flex: 0 0 100%;
       background: #fff;
       border: 1px solid #f2dce4;
-      border-radius: 20px;
-      padding: 10px 10px 16px;
+      border-radius: 22px;
+      padding: 12px 12px 18px;
     }
+
+    .flower-corner {
+      position: absolute;
+      font-size: 1.3rem;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 2px 6px rgba(216, 91, 134, 0.25));
+    }
+
+    .flower-tl { top: 6px; left: 8px; }
+    .flower-tr { top: 6px; right: 8px; }
+    .flower-bl { bottom: 38px; left: 8px; }
+    .flower-br { bottom: 38px; right: 8px; }
 
     .slide img {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 16px;
       display: block;
       background: #fce4ec;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .slide figcaption {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 1.15rem;
+      color: #4a353d;
     }
 
     .slider-nav {
@@ -240,43 +327,6 @@
       border: 1px solid #f2dce4;
       background: #fff;
       font-size: 1rem;
-      cursor: pointer;
-    }
-
-    /* Pertanyaan Akhir */
-    #finalQuestion {
-      display: none;
-    }
-
-    .choices {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      margin-top: 20px;
-      min-height: 90px;
-    }
-
-    #btnYes {
-      background: #d85b86;
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 28px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    #btnNo {
-      background: #f3ecee;
-      color: #6c5f64;
-      border: 1px solid #f2dce4;
-      border-radius: 999px;
-      padding: 12px 28px;
-      font-size: 16px;
-      font-weight: 600;
       cursor: pointer;
     }
 
@@ -300,7 +350,7 @@
   <!-- Layar Awal -->
   <div id="introGate">
     <div class="intro-card">
-      <p class="eyebrow">Sebelum Mulai</p>
+      <div class="script-tag">For You</div>
       <h1>Masukkan Nama Kamu</h1>
       <p>Tulis nama dulu untuk membuka kejutan.</p>
       <input id="introNameInput" type="text" placeholder="Tulis nama di sini..." />
@@ -310,61 +360,109 @@
 
   <!-- Konten Utama -->
   <div id="mainContent">
+    <!-- Ucapan Ulang Tahun -->
     <div class="card">
-      <p class="eyebrow">Hari Spesial</p>
+      <div class="script-tag">Happy Birthday</div>
       <h2>Selamat ulang tahun ya, <span id="namaTampil">Sayang</span>!</h2>
       <p class="pesan">
         Selamat ulang tahun ya! Rasanya bersyukur banget bisa ngelewatin hari demi hari bareng kamu, dan sekarang sampai lagi di hari spesialmu. Terima kasih sudah selalu hadir, mau dengerin cerita-cerita kecilku, dan bikin hari-hari biasa terasa lebih hangat. Di umur yang baru ini, semoga semua hal baik datang ke arahmu, urusan yang lagi kamu perjuangkan dilancarkan, kesehatan selalu terjaga, dan apa pun yang kamu harapkan bisa pelan-pelan terwujud. Jangan pernah ragu sama langkahmu sendiri ya, karena aku bakal selalu dukung kamu. Nikmatin harimu hari ini, semoga selalu bahagia, dan selamattt ulanggg tahunn!
       </p>
     </div>
 
-    <div class="card">
-      <h2>Empat Kenangan Favorit</h2>
-      <p style="font-size:0.9rem;color:#6c5f64;">Tekan tombol panah atau geser untuk melihat foto.</p>
+    <!-- Pertanyaan 1: kamuu cinta aku ga -->
+    <div class="card step-box active" id="step1">
+      <div class="script-tag">Pertanyaan 1</div>
+      <h2>kamuu cinta aku ga</h2>
+      <div class="choices">
+        <button id="btnYes1" class="btn-yes" onclick="jawabPertanyaan1Iya()">iya</button>
+        <button id="btnNo1" class="btn-no" onclick="jawabPertanyaan1Enggak()">enggak</button>
+      </div>
+    </div>
+
+    <!-- Pertanyaan 2: impian kamu apa? (diisi manual oleh penulis) -->
+    <div class="card step-box" id="step2">
+      <div class="script-tag">Pertanyaan 2</div>
+      <h2>impian kamu apa?</h2>
+      <p class="pesan" style="margin-bottom:14px;">Tuliskan impianmu di bawah ini ya.</p>
+      <textarea
+        id="dreamInput"
+        class="text-input"
+        rows="3"
+        placeholder="Tulis impian kamu di sini..."
+      ></textarea>
+      <div style="margin-top:14px;">
+        <button type="button" class="btn-utama" onclick="simpanImpian()">Kirim Impian ✨</button>
+      </div>
+    </div>
+
+    <!-- Pertanyaan 3: kamu sayang aku ga? -->
+    <div class="card step-box" id="step3">
+      <div class="script-tag">Pertanyaan Terakhir</div>
+      <h2>kamu sayang aku ga?</h2>
+      <div id="dreamShown" class="dream-display"></div>
+      <div class="choices">
+        <button id="btnYes3" class="btn-yes" onclick="jawabPertanyaan3Iya()">iya</button>
+        <button id="btnNo3" class="btn-no" onclick="jawabPertanyaan3Tidak()">tidak</button>
+      </div>
+    </div>
+
+    <!-- Pesan Akhir -->
+    <div class="card" id="hasilAkhir">
+      <div class="flower-decor">🌸 🌷 💐</div>
+      <p style="font-size:1.45rem;font-weight:700;line-height:1.45;">
+        sayanggg, akuu cintaa samaa kamuuu,jangann tinggalinn akuu yaaa 😕😕
+      </p>
+      <p id="subAkhir" style="margin-top:10px;color:#6f6066;font-style:italic;"></p>
+    </div>
+
+    <!-- Kartu Foto Romantis dengan Bunga-Bunga -->
+    <div class="card" id="gallerySection">
+      <div class="flower-decor">🌹 🌸 🌷 🌸 🌹</div>
+      <h2>Kenangan Bunga &amp; Kita</h2>
+      <p style="font-size:0.92rem;color:#6f6066;">Geser kartu atau tekan tombol panah untuk melihat setiap potret.</p>
+
       <div class="slider-wrap">
         <div class="track" id="track">
           <figure class="slide">
+            <span class="flower-corner flower-tl">🌸</span>
+            <span class="flower-corner flower-tr">🌷</span>
+            <span class="flower-corner flower-bl">🌷</span>
+            <span class="flower-corner flower-br">🌸</span>
             <img src="./assets/foto1.jpg" alt="Foto 1" />
-            <figcaption>Kenangan 1</figcaption>
+            <figcaption>🌸 Mekar indah seperti senyummu — Kenangan 1</figcaption>
           </figure>
           <figure class="slide">
+            <span class="flower-corner flower-tl">🌹</span>
+            <span class="flower-corner flower-tr">🌸</span>
+            <span class="flower-corner flower-bl">🌸</span>
+            <span class="flower-corner flower-br">🌹</span>
             <img src="./assets/foto2.jpg" alt="Foto 2" />
-            <figcaption>Kenangan 2</figcaption>
+            <figcaption>🌷 Langkah kecil yang selalu bikin hangat — Kenangan 2</figcaption>
           </figure>
           <figure class="slide">
+            <span class="flower-corner flower-tl">🌷</span>
+            <span class="flower-corner flower-tr">💐</span>
+            <span class="flower-corner flower-bl">💐</span>
+            <span class="flower-corner flower-br">🌷</span>
             <img src="./assets/foto3.jpg" alt="Foto 3" />
-            <figcaption>Kenangan 3</figcaption>
+            <figcaption>💐 Tawa yang selalu menenangkan — Kenangan 3</figcaption>
           </figure>
           <figure class="slide">
+            <span class="flower-corner flower-tl">🌸</span>
+            <span class="flower-corner flower-tr">🌹</span>
+            <span class="flower-corner flower-bl">🌹</span>
+            <span class="flower-corner flower-br">🌸</span>
             <img src="./assets/foto4.jpg" alt="Foto 4" />
-            <figcaption>Kenangan 4</figcaption>
+            <figcaption>🌹 Semoga terus tumbuh bersama — Kenangan 4</figcaption>
           </figure>
         </div>
+
         <div class="slider-nav">
           <button class="nav-btn" onclick="geser(-1)">←</button>
-          <span id="nomorSlide" style="font-size:0.9rem;color:#6c5f64;">1 / 4</span>
+          <span id="nomorSlide" style="font-size:0.92rem;color:#6f6066;">1 / 4</span>
           <button class="nav-btn" onclick="geser(1)">→</button>
         </div>
       </div>
-    </div>
-
-    <div style="text-align:center;" id="bungkusLanjut">
-      <button class="btn-utama" onclick="tampilPertanyaan()">Lanjut ke Pesan Terakhir</button>
-    </div>
-
-    <div class="card" id="finalQuestion">
-      <h2>kamu sayang sama aku ga?</h2>
-      <div class="choices">
-        <button id="btnYes" onclick="pilihIya()">iya</button>
-        <button id="btnNo" onclick="pilihTidak()">tidak</button>
-      </div>
-    </div>
-
-    <div class="card" id="hasilAkhir">
-      <p style="font-size:1.5rem;font-weight:600;line-height:1.45;">
-        sayanggg, akuu cintaa samaa kamuuu,jangann tinggalinn akuu yaaa 😕😕
-      </p>
-      <p id="subAkhir" style="margin-top:10px;color:#6c5f64;font-style:italic;"></p>
     </div>
   </div>
 
@@ -373,14 +471,20 @@
 
   <script>
     var namaUser = 'Sayang';
+    var impianUser = '';
     var indeks = 0;
-    var hitungTidak = 0;
-    var ukuranIya = 16;
+
+    var no1Count = 0;
+    var yes1Size = 16;
+
+    var no3Count = 0;
+    var yes3Size = 16;
+
     var musik = document.getElementById('musik');
 
-    // Buat kado berjatuhan
+    // Kado berjatuhan
     var giftLayer = document.getElementById('giftLayer');
-    var ikon = ['🎁', '🎀', '🎁', '🎀'];
+    var ikon = ['🎁', '🎀', '🌸', '🎁'];
     for (var i = 0; i < 10; i++) {
       var el = document.createElement('div');
       el.className = 'gift-box';
@@ -420,13 +524,90 @@
       document.getElementById('muteBtn').textContent = musik.muted ? '🔇' : '🔊';
     }
 
+    // Pertanyaan 1: kamuu cinta aku ga
+    var labelEnggak = [
+      'enggak',
+      'masa enggak? 🥺',
+      'coba klik iya dong',
+      'iya makin gede tuh!',
+      'udah nggak bisa nolak 😝'
+    ];
+
+    function jawabPertanyaan1Enggak() {
+      no1Count++;
+      yes1Size = Math.min(54, yes1Size + 8);
+      var btnYes1 = document.getElementById('btnYes1');
+      var btnNo1 = document.getElementById('btnNo1');
+      btnYes1.style.fontSize = yes1Size + 'px';
+      btnYes1.style.padding = (12 + no1Count * 6) + 'px ' + (28 + no1Count * 12) + 'px';
+      btnNo1.textContent = labelEnggak[Math.min(no1Count, labelEnggak.length - 1)];
+      if (no1Count >= 5) {
+        btnNo1.style.display = 'none';
+      }
+    }
+
+    function jawabPertanyaan1Iya() {
+      document.getElementById('step1').classList.remove('active');
+      var step2 = document.getElementById('step2');
+      step2.classList.add('active');
+      step2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Pertanyaan 2: impian kamu apa?
+    function simpanImpian() {
+      var val = document.getElementById('dreamInput').value.trim();
+      impianUser = val || 'Terus tumbuh dan bahagia setiap hari';
+
+      document.getElementById('step2').classList.remove('active');
+      var dreamShown = document.getElementById('dreamShown');
+      dreamShown.textContent = 'Impianmu: "' + impianUser + '"';
+      dreamShown.style.display = 'block';
+
+      var step3 = document.getElementById('step3');
+      step3.classList.add('active');
+      step3.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Pertanyaan 3: kamu sayang aku ga?
+    var labelTidak = [
+      'tidak',
+      'masa tidak? 🥺',
+      'yakin nih?',
+      'tombol iya makin besar!',
+      'pencet iya aja ya sayang 😝'
+    ];
+
+    function jawabPertanyaan3Tidak() {
+      no3Count++;
+      yes3Size = Math.min(54, yes3Size + 8);
+      var btnYes3 = document.getElementById('btnYes3');
+      var btnNo3 = document.getElementById('btnNo3');
+      btnYes3.style.fontSize = yes3Size + 'px';
+      btnYes3.style.padding = (12 + no3Count * 6) + 'px ' + (28 + no3Count * 12) + 'px';
+      btnNo3.textContent = labelTidak[Math.min(no3Count, labelTidak.length - 1)];
+      if (no3Count >= 5) {
+        btnNo3.style.display = 'none';
+      }
+    }
+
+    function jawabPertanyaan3Iya() {
+      document.getElementById('step3').classList.remove('active');
+      document.getElementById('subAkhir').textContent =
+        'Selamat ulang tahun ' + namaUser + '! Semoga impianmu ("' + impianUser + '") pelan-pelan terwujud.';
+      document.getElementById('hasilAkhir').style.display = 'block';
+
+      var gallery = document.getElementById('gallerySection');
+      gallery.style.display = 'block';
+      document.getElementById('hasilAkhir').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Slider kartu foto bunga
     function geser(arah) {
       indeks = (indeks + arah + 4) % 4;
       document.getElementById('track').style.transform = 'translateX(-' + (indeks * 100) + '%)';
       document.getElementById('nomorSlide').textContent = (indeks + 1) + ' / 4';
     }
 
-    // Support geser pakai jari di HP
     var mulaiX = 0;
     var trackEl = document.getElementById('track');
     trackEl.addEventListener('touchstart', function (e) {
@@ -437,40 +618,6 @@
       if (beda < -40) geser(1);
       if (beda > 40) geser(-1);
     }, { passive: true });
-
-    function tampilPertanyaan() {
-      document.getElementById('bungkusLanjut').style.display = 'none';
-      var fq = document.getElementById('finalQuestion');
-      fq.style.display = 'block';
-      fq.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    var teksTidak = [
-      'tidak',
-      'masa tidak? 🥺',
-      'yakin nih?',
-      'tombol iya makin gede!',
-      'pencet iya aja ya 😝'
-    ];
-
-    function pilihTidak() {
-      hitungTidak++;
-      ukuranIya += 8;
-      var btnYes = document.getElementById('btnYes');
-      var btnNo = document.getElementById('btnNo');
-      btnYes.style.fontSize = ukuranIya + 'px';
-      btnYes.style.padding = (12 + hitungTidak * 6) + 'px ' + (28 + hitungTidak * 12) + 'px';
-      btnNo.textContent = teksTidak[Math.min(hitungTidak, teksTidak.length - 1)];
-      if (hitungTidak >= 5) {
-        btnNo.style.display = 'none';
-      }
-    }
-
-    function pilihIya() {
-      document.getElementById('finalQuestion').style.display = 'none';
-      document.getElementById('subAkhir').textContent = 'Selamat ulang tahun ' + namaUser + '!';
-      document.getElementById('hasilAkhir').style.display = 'block';
-    }
   </script>
 </body>
 </html>
