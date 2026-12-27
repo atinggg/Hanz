@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday My Love 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Name Input Section -->
+  <div class="name-input-section">
+    <div class="name-input-container">
+      <label for="nameInput" style="display: block, font-family: 'Playfair Display', serif, font-size: 1.2rem, color: #2D3436, margin-bottom: 8px, font-weight: bold">Masukkan nama orang yang sayang:</label>
+      <input type="text" id="nameInput" placeholder="Contoh: Raka" style="width: 100%, padding: 12px, font-size: 1rem, border: 2px solid #FFB6C1, border-radius: 25px, margin-top: 8px, outline: none, transition: border-color 0.3s">
+      <button id="setNameBtn" style="margin-top: 12px, padding: 10px 20px, background: linear-gradient(135deg, #FF69B4, #FFD700), color: white, border: none, border-radius: 25px, font-family: 'Playfair Display', serif, font-size: 1rem, cursor: pointer, transition: transform 0.2s" onclick="setUserName()">Set Nama</button>
+    </div>
+  </div>
+
+  <!-- Falling Gift Boxes Background -->
+  <div class="gift-box" id="gift-1"></div>
+  <div class="gift-box" id="gift-2"></div>
+  <div class="gift-box" id="gift-3"></div>
+  <div class="gift-box" id="gift-4"></div>
+  <div class="gift-box" id="gift-5"></div>
+
+  <!-- Music Player -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-btn" id="playPauseBtn" aria-label="Play music">🎵</button>
+    <button class="music-btn" id="muteBtn" aria-label="Mute music">🔇</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Romantic Quote -->
+    <section class="romantic-quote">
+      <p>"Kau adalah lagu terindah yang pernah kuketahui, dan setiap ryteminumu selalu menggugah hatiku, <span id="nameInQuote"></span>."</p>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="photo-gallery" id="photoGallery">
+      <div class="gallery-grid">
+        <figure class="gallery-item" data-caption="Foto kita di Pulau Pari">
+          <img src="assets/foto1.jpg" alt="Foto kita di Pulau Pari" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-caption="Together in Jakarta">
+          <img src="assets/foto2.jpg" alt="Together in Jakarta" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-caption="Candlelight dinner">
+          <img src="assets/foto3.jpg" alt="Candlelight dinner" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-caption="Sunset moment">
+          <img src="assets/foto4.jpg" alt="Sunset moment" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Surprise Card -->
+    <section class="surprise-card" id="surpriseCard">
+      <button class="surprise-btn" aria-label="Open surprise">🎁</button>
+    </section>
+
+    <!-- Final Question -->
+    <section class="final-question" id="finalQuestion">
+      <h2>Kamu sayang sama aku ga?</h2>
+      <div class="buttons">
+        <button class="btn btn-yes" id="btnYes">Iya</button>
+        <button class="btn btn-no" id="btnNo">Tidak</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
