@@ -3,9 +3,12 @@
 // ==========================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  safeRun(initNameHandler);
+  const audioController = createAudioController('./assets/about-you.mp3');
+
+  safeRun(() => initIntroGate(audioController));
   safeRun(initGiftBoxes);
-  safeRun(initMusicPlayer);
+  safeRun(() => initMusicPlayer(audioController));
+  safeRun(initCardSlider);
   safeRun(initPhotoGallery);
   safeRun(initSurpriseCard);
   safeRun(initFinalQuestion);
@@ -20,54 +23,127 @@ function safeRun(fn) {
 }
 
 // ==========================================
-// 0. NAME HANDLER
+// 0. AUDIO CONTROLLER ("ABOUT YOU")
 // ==========================================
-function getUserName() {
+function createAudioController(src) {
+  const audio = new Audio(src);
+  audio.loop = true;
+  audio.preload = 'auto';
+
+  let isPlaying = false;
+  let isMuted = false;
+  const listeners = new Set();
+
+  const notify = () => {
+    listeners.forEach((cb) => cb({ isPlaying, isMuted }));
+  };
+
+  const play = () => {
+    return audio
+      .play()
+      .then(() => {
+        isPlaying = true;
+        notify();
+      })
+      .catch(() => {
+        isPlaying = false;
+        notify();
+      });
+  };
+
+  const pause = () => {
+    audio.pause();
+    isPlaying = false;
+    notify();
+  };
+
+  const togglePlay = () => {
+    if (audio.paused) {
+      play();
+    } else {
+      pause();
+    }
+  };
+
+  const toggleMute = () => {
+    isMuted = !isMuted;
+    audio.muted = isMuted;
+    notify();
+  };
+
+  const subscribe = (cb) => {
+    listeners.add(cb);
+    cb({ isPlaying, isMuted });
+  };
+
+  return { play, pause, togglePlay, toggleMute, subscribe };
+}
+
+function initMusicPlayer(audioController) {
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const muteBtn = document.getElementById('muteBtn');
+  if (!playPauseBtn || !muteBtn) return;
+
+  playPauseBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    audioController.togglePlay();
+  });
+
+  muteBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    audioController.toggleMute();
+  });
+
+  audioController.subscribe(({ isPlaying, isMuted }) => {
+    playPauseBtn.textContent = isPlaying ? '⏸️' : '▶️';
+    muteBtn.textContent = isMuted ? '🔇' : '🔊';
+  });
+}
+
+// ==========================================
+// 1. INTRO GATE (MASUKKAN NAMA DI AWAL)
+// ==========================================
+function getStoredName() {
   try {
-    const storedName = localStorage.getItem('birthdayUserName');
-    return storedName && storedName.trim() ? storedName.trim() : 'Sayang';
+    const val = localStorage.getItem('birthdayUserName');
+    return val && val.trim() ? val.trim() : 'Sayang';
   } catch {
     return 'Sayang';
   }
 }
 
-function updateDisplayedName(name) {
+function initIntroGate(audioController) {
+  const introGate = document.getElementById('introGate');
+  const introForm = document.getElementById('introNameForm');
+  const introInput = document.getElementById('introNameInput');
+  const mainContent = document.getElementById('mainContent');
   const nameInQuote = document.getElementById('nameInQuote');
-  if (nameInQuote) {
-    nameInQuote.textContent = name;
-  }
-}
 
-function initNameHandler() {
-  const savedName = getUserName();
-  updateDisplayedName(savedName);
+  if (!introGate || !introForm || !introInput || !mainContent) return;
 
-  const nameForm = document.getElementById('nameForm');
-  const nameInput = document.getElementById('nameInput');
-  const nameSection = document.querySelector('.name-input-section');
+  introForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cleanName = introInput.value.trim();
+    if (!cleanName) return;
 
-  if (nameForm && nameInput) {
-    nameForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const cleanName = nameInput.value.trim();
-      if (!cleanName) return;
+    try {
+      localStorage.setItem('birthdayUserName', cleanName);
+    } catch {
+      // Abaikan jika storage diblokir
+    }
 
-      try {
-        localStorage.setItem('birthdayUserName', cleanName);
-      } catch {
-        // Abaikan jika storage diblokir browser
-      }
+    if (nameInQuote) {
+      nameInQuote.textContent = cleanName;
+    }
 
-      updateDisplayedName(cleanName);
-      if (nameSection) {
-        nameSection.style.display = 'none';
-      }
-    });
-  }
+    introGate.style.display = 'none';
+    mainContent.style.display = 'flex';
+    audioController.play();
+  });
 }
 
 // ==========================================
-// 1. FALLING GIFT BOXES BACKGROUND
+// 2. FALLING GIFT BOXES BACKGROUND
 // ==========================================
 function initGiftBoxes() {
   const giftBoxes = document.querySelectorAll('.gift-box');
@@ -77,7 +153,6 @@ function initGiftBoxes() {
 
   giftBoxes.forEach((box, index) => {
     box.style.background = colors[index % colors.length];
-
     const startLeft = Math.random() * 88 + 4;
     const duration = Math.random() * 4 + 6;
     const delay = Math.random() * 4;
@@ -89,63 +164,103 @@ function initGiftBoxes() {
 }
 
 // ==========================================
-// 2. MUSIC PLAYER ("ABOUT YOU")
+// 3. SLIDABLE PHOTO CARDS (BISA DIGESER)
 // ==========================================
-function initMusicPlayer() {
-  const playPauseBtn = document.getElementById('playPauseBtn');
-  const muteBtn = document.getElementById('muteBtn');
-  if (!playPauseBtn || !muteBtn) return;
+function initCardSlider() {
+  const track = document.getElementById('cardTrack');
+  const prevBtn = document.getElementById('prevCardBtn');
+  const nextBtn = document.getElementById('nextCardBtn');
+  const dotsContainer = document.getElementById('sliderDots');
 
-  const audio = new Audio('./assets/about-you.mp3');
-  audio.loop = true;
-  audio.preload = 'auto';
+  if (!track) return;
+  const slides = Array.from(track.children);
+  const total = slides.length;
+  if (!total) return;
 
-  let isPlaying = false;
-  let isMuted = false;
+  let currentIndex = 0;
+  let startX = 0;
+  let deltaX = 0;
+  let isDragging = false;
+  let movedDistance = 0;
 
-  const syncButtons = () => {
-    playPauseBtn.textContent = isPlaying ? '⏸️' : '▶️';
-    muteBtn.textContent = isMuted ? '🔇' : '🔊';
+  const dots = slides.map((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'slider-dot';
+    dot.setAttribute('aria-label', `Kartu ${idx + 1}`);
+    dot.addEventListener('click', () => goTo(idx));
+    if (dotsContainer) dotsContainer.appendChild(dot);
+    return dot;
+  });
+
+  const updateUI = () => {
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentIndex);
+    });
   };
 
-  const playAudio = () => {
-    audio
-      .play()
-      .then(() => {
-        isPlaying = true;
-        syncButtons();
-      })
-      .catch(() => {
-        isPlaying = false;
-        syncButtons();
-      });
+  const goTo = (index) => {
+    currentIndex = (index + total) % total;
+    updateUI();
   };
 
-  playPauseBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (audio.paused) {
-      playAudio();
+  if (prevBtn) prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+
+  // Geser dengan jari / mouse
+  const onPointerDown = (e) => {
+    isDragging = true;
+    startX = e.clientX ?? e.touches?.[0]?.clientX ?? 0;
+    deltaX = 0;
+    movedDistance = 0;
+    track.style.transition = 'none';
+  };
+
+  const onPointerMove = (e) => {
+    if (!isDragging) return;
+    const currentX = e.clientX ?? e.touches?.[0]?.clientX ?? startX;
+    deltaX = currentX - startX;
+    movedDistance = Math.max(movedDistance, Math.abs(deltaX));
+    const width = track.clientWidth || 1;
+    const offsetPercent = -(currentIndex * 100) + (deltaX / width) * 100;
+    track.style.transform = `translateX(${offsetPercent}%)`;
+  };
+
+  const onPointerUp = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+
+    if (deltaX < -50) {
+      goTo(currentIndex + 1);
+    } else if (deltaX > 50) {
+      goTo(currentIndex - 1);
     } else {
-      audio.pause();
-      isPlaying = false;
-      syncButtons();
+      updateUI();
     }
-  });
 
-  muteBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    isMuted = !isMuted;
-    audio.muted = isMuted;
-    syncButtons();
-  });
+    // Cegah klik modal jika pengguna baru saja menggeser kartu
+    if (movedDistance > 12) {
+      track.dataset.justSwiped = 'true';
+      setTimeout(() => {
+        delete track.dataset.justSwiped;
+      }, 60);
+    }
+  };
 
-  syncButtons();
+  track.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerUp);
+
+  updateUI();
 }
 
 // ==========================================
-// 3. PHOTO GALLERY WITH ZOOM MODAL
+// 4. PHOTO GALLERY WITH ZOOM MODAL
 // ==========================================
 function initPhotoGallery() {
+  const track = document.getElementById('cardTrack');
   const galleryItems = document.querySelectorAll('.gallery-item');
   const modal = document.querySelector('.modal');
   const modalImg = document.querySelector('.modal-img');
@@ -170,6 +285,7 @@ function initPhotoGallery() {
 
   galleryItems.forEach((item) => {
     item.addEventListener('click', () => {
+      if (track && track.dataset.justSwiped === 'true') return;
       const img = item.querySelector('img');
       if (!img) return;
 
@@ -199,7 +315,7 @@ function initPhotoGallery() {
 }
 
 // ==========================================
-// 4. SURPRISE CARD
+// 5. SURPRISE CARD
 // ==========================================
 function initSurpriseCard() {
   const surpriseBtn = document.querySelector('.surprise-btn');
@@ -216,7 +332,7 @@ function initSurpriseCard() {
 }
 
 // ==========================================
-// 5. FINAL QUESTION - INTERACTIVE BUTTONS
+// 6. FINAL QUESTION - INTERACTIVE BUTTONS
 // ==========================================
 function initFinalQuestion() {
   const btnYes = document.getElementById('btnYes');
@@ -354,7 +470,7 @@ function initFinalQuestion() {
   });
 
   btnYes.addEventListener('click', () => {
-    const userName = getUserName();
+    const userName = getStoredName();
     finalQuestion.style.display = 'none';
 
     launchConfetti();
