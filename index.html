@@ -1,150 +1,76 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Selamat Ulang Tahun! 🎁</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="./style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday My Love 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Animasi Latar Belakang Kado Berjatuhan -->
-  <div id="gift-container" aria-hidden="true"></div>
-
-  <!-- Pemutar Musik Latar ("About You") -->
-  <!--
-    PANDUAN AUDIO:
-    1. Siapkan file MP3 lagu "About You".
-    2. Ubah namanya menjadi: about-you.mp3
-    3. Masukkan ke dalam folder ./assets/
-  -->
-  <audio id="bg-music" loop preload="auto">
-    <source src="./assets/about-you.mp3" type="audio/mpeg" />
-  </audio>
-
-  <div class="music-widget" aria-label="Kontrol Musik Latar">
-    <span class="music-label">♪ About You</span>
-    <button id="play-pause-btn" class="music-btn" title="Putar / Jeda Musik" aria-label="Putar atau Jeda Musik">
-      ▶
-    </button>
-    <button id="mute-btn" class="music-btn" title="Bisukan / Suara" aria-label="Bisukan atau Aktifkan Suara">
-      🔊
-    </button>
+  <!-- Name Input Section -->
+  <div class="name-input-section">
+    <div class="name-input-container">
+      <label for="nameInput" style="display: block, font-family: 'Playfair Display', serif, font-size: 1.2rem, color: #2D3436, margin-bottom: 8px, font-weight: bold">Masukkan nama orang yang sayang:</label>
+      <input type="text" id="nameInput" placeholder="Contoh: Raka" style="width: 100%, padding: 12px, font-size: 1rem, border: 2px solid #FFB6C1, border-radius: 25px, margin-top: 8px, outline: none, transition: border-color 0.3s">
+      <button id="setNameBtn" style="margin-top: 12px, padding: 10px 20px, background: linear-gradient(135deg, #FF69B4, #FFD700), color: white, border: none, border-radius: 25px, font-family: 'Playfair Display', serif, font-size: 1rem, cursor: pointer, transition: transform 0.2s" onclick="setUserName()">Set Nama</button>
+    </div>
   </div>
 
-  <!-- Konten Utama -->
+  <!-- Falling Gift Boxes Background -->
+  <div class="gift-box" id="gift-1"></div>
+  <div class="gift-box" id="gift-2"></div>
+  <div class="gift-box" id="gift-3"></div>
+  <div class="gift-box" id="gift-4"></div>
+  <div class="gift-box" id="gift-5"></div>
+
+  <!-- Music Player -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-btn" id="playPauseBtn" aria-label="Play music">🎵</button>
+    <button class="music-btn" id="muteBtn" aria-label="Mute music">🔇</button>
+  </div>
+
+  <!-- Main Content -->
   <main class="container">
-    <!-- Hero / Pembuka -->
-    <section class="hero reveal">
-      <p class="eyebrow">Hari Spesial Untukmu</p>
-      <h1 class="title">Selamat Ulang Tahun, Sayang</h1>
-      <p class="subtitle">
-        Di antara banyaknya hari yang berlalu, hari ini adalah salah satu yang paling berharga—karena di hari inilah kamu hadir di dunia.
-      </p>
-      <button id="open-surprise-btn" class="primary-btn">
-        Buka Kartu Kejutan 💌
-      </button>
+    <!-- Romantic Quote -->
+    <section class="romantic-quote">
+      <p>"Kau adalah lagu terindah yang pernah kuketahui, dan setiap ryteminumu selalu menggugah hatiku, <span id="nameInQuote"></span>."</p>
     </section>
 
-    <!-- Kartu Kejutan Interaktif -->
-    <section id="surprise-section" class="surprise-section hidden">
-      <div class="card message-card reveal">
-        <span class="card-badge">Untuk Pasanganku</span>
-        <h2>Sedikit Pesan Dari Hati</h2>
-        <p>
-          Selamat bertambah usia. Terima kasih sudah selalu hadir, membawa warna, tawa, dan ketenangan di setiap hari yang kita lalui bersama.
-        </p>
-        <p>
-          Semoga di usia yang baru ini, semua mimpi dan harapan baikmu satu per satu terwujud. Aku selalu berharap langkah kita tetap searah, saling menjaga, dan saling menguatkan dalam suka maupun duka.
-        </p>
-        <p class="signature">— Dari seseorang yang selalu menyayangimu</p>
-      </div>
-    </section>
-
-    <!-- Galeri 4 Foto -->
-    <!--
-      PANDUAN FOTO:
-      1. Siapkan 4 foto favorit kalian.
-      2. Ubah namanya menjadi: foto1.jpg, foto2.jpg, foto3.jpg, dan foto4.jpg
-      3. Masukkan keempatnya ke dalam folder ./assets/
-    -->
-    <section class="gallery-section reveal">
-      <p class="eyebrow">Kenangan Bersama</p>
-      <h2 class="section-title">Empat Potret Favoritku</h2>
-      <p class="section-desc">Sentuh atau klik setiap foto untuk melihat catatan kecil di baliknya.</p>
-
+    <!-- Photo Gallery -->
+    <section class="photo-gallery" id="photoGallery">
       <div class="gallery-grid">
-        <figure class="photo-card" data-caption="Setiap momen bersamamu selalu terasa hangat dan sederhana, tapi penuh makna." data-title="Momen 01">
-          <div class="photo-frame">
-            <img src="./assets/foto1.jpg" alt="Foto kenangan 1" loading="lazy" />
-          </div>
-          <figcaption>Senyum yang paling aku suka</figcaption>
+        <figure class="gallery-item" data-caption="Foto kita di Pulau Pari">
+          <img src="assets/foto1.jpg" alt="Foto kita di Pulau Pari" loading="lazy">
         </figure>
-
-        <figure class="photo-card" data-caption="Terima kasih sudah selalu sabar dan mau berjalan berdampingan denganku sejauh ini." data-title="Momen 02">
-          <div class="photo-frame">
-            <img src="./assets/foto2.jpg" alt="Foto kenangan 2" loading="lazy" />
-          </div>
-          <figcaption>Langkah kecil bersama</figcaption>
+        <figure class="gallery-item" data-caption="Together in Jakarta">
+          <img src="assets/foto2.jpg" alt="Together in Jakarta" loading="lazy">
         </figure>
-
-        <figure class="photo-card" data-caption="Hal-hal biasa selalu berubah jadi istimewa kalau dijalani bareng kamu." data-title="Momen 03">
-          <div class="photo-frame">
-            <img src="./assets/foto3.jpg" alt="Foto kenangan 3" loading="lazy" />
-          </div>
-          <figcaption>Tawa yang tak tergantikan</figcaption>
+        <figure class="gallery-item" data-caption="Candlelight dinner">
+          <img src="assets/foto3.jpg" alt="Candlelight dinner" loading="lazy">
         </figure>
-
-        <figure class="photo-card" data-caption="Semoga ke depannya makin banyak foto dan cerita indah yang kita kumpulkan." data-title="Momen 04">
-          <div class="photo-frame">
-            <img src="./assets/foto4.jpg" alt="Foto kenangan 4" loading="lazy" />
-          </div>
-          <figcaption>Cerita yang terus berlanjut</figcaption>
+        <figure class="gallery-item" data-caption="Sunset moment">
+          <img src="assets/foto4.jpg" alt="Sunset moment" loading="lazy">
         </figure>
       </div>
     </section>
 
-    <!-- Bagian Pertanyaan Akhir -->
-    <section class="question-section reveal" id="question-section">
-      <div class="card question-card">
-        <h2 class="question-title">kamu sayang sama aku ga?</h2>
-        <div class="buttons-area" id="buttons-area">
-          <button id="yes-btn" class="choice-btn yes-btn">iya</button>
-          <button id="no-btn" class="choice-btn no-btn">tidak</button>
-        </div>
-        <p id="hint-text" class="hint-text"></p>
+    <!-- Surprise Card -->
+    <section class="surprise-card" id="surpriseCard">
+      <button class="surprise-btn" aria-label="Open surprise">🎁</button>
+    </section>
+
+    <!-- Final Question -->
+    <section class="final-question" id="finalQuestion">
+      <h2>Kamu sayang sama aku ga?</h2>
+      <div class="buttons">
+        <button class="btn btn-yes" id="btnYes">Iya</button>
+        <button class="btn btn-no" id="btnNo">Tidak</button>
       </div>
     </section>
   </main>
 
-  <!-- Modal Zoom Foto -->
-  <div id="photo-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-backdrop" id="modal-backdrop"></div>
-    <div class="modal-content">
-      <button id="modal-close" class="modal-close" aria-label="Tutup">&times;</button>
-      <img id="modal-img" src="" alt="Pratinjau foto" />
-      <h3 id="modal-title"></h3>
-      <p id="modal-caption"></p>
-    </div>
-  </div>
-
-  <!-- Layar Perayaan Setelah Menekan "Iya" -->
-  <div id="celebration-overlay" class="celebration-overlay hidden" role="dialog" aria-modal="true">
-    <canvas id="confetti-canvas"></canvas>
-    <div class="celebration-card">
-      <div class="celebration-icon">🤍🎁✨</div>
-      <p class="final-message">
-        sayanggg, akuu cintaa samaa kamuuu,jangann tinggalinn akuu yaaa 😕😕
-      </p>
-      <button id="replay-btn" class="primary-btn small-btn">Lihat Lagi dari Awal</button>
-    </div>
-  </div>
-
-  <script src="./script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
