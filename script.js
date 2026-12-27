@@ -2,8 +2,8 @@
 // INTERACTIVE BIRTHDAY WEBSITE
 // ==========================================
 
-// Wait for DOM to load
 document.addEventListener('DOMContentLoaded', () => {
+  initNameHandler();
   initGiftBoxes();
   initMusicPlayer();
   initPhotoGallery();
@@ -12,37 +12,49 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// Get stored name or prompt for it
+// 0. NAME HANDLER
 // ==========================================
 function getUserName() {
-  const storedName = localStorage.getItem('birthdayUserName');
-  if (storedName) return storedName;
-
-  // Prompt user for name
-  const name = prompt('Masukkan nama orang yang sayang untuk diucapkan selamat ulang tahun:');
-  if (name && name.trim()) {
-    localStorage.setItem('birthdayUserName', name.trim());
-    return name.trim();
+  try {
+    const storedName = localStorage.getItem('birthdayUserName');
+    return storedName && storedName.trim() ? storedName.trim() : 'Sayang';
+  } catch {
+    return 'Sayang';
   }
-  return 'Kasih Sayang'; // fallback
 }
 
-// Set name from the form input
-function setUserName() {
-  const input = document.getElementById('nameInput');
-  const name = input.value.trim();
-  if (name) {
-    localStorage.setItem('birthdayUserName', name);
-    // Hide the input section
-    const nameSection = document.querySelector('.name-input-section');
-    if (nameSection) {
-      nameSection.style.display = 'none';
-    }
-    // Update the name in the romantic quote
-    const nameInQuote = document.getElementById('nameInQuote');
-    if (nameInQuote) {
-      nameInQuote.textContent = name;
-    }
+function updateDisplayedName(name) {
+  const nameInQuote = document.getElementById('nameInQuote');
+  if (nameInQuote) {
+    nameInQuote.textContent = name;
+  }
+}
+
+function initNameHandler() {
+  const savedName = getUserName();
+  updateDisplayedName(savedName);
+
+  const nameForm = document.getElementById('nameForm');
+  const nameInput = document.getElementById('nameInput');
+  const nameSection = document.querySelector('.name-input-section');
+
+  if (nameForm && nameInput) {
+    nameForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cleanName = nameInput.value.trim();
+      if (!cleanName) return;
+
+      try {
+        localStorage.setItem('birthdayUserName', cleanName);
+      } catch {
+        // Abaikan jika storage diblokir browser
+      }
+
+      updateDisplayedName(cleanName);
+      if (nameSection) {
+        nameSection.style.display = 'none';
+      }
+    });
   }
 }
 
@@ -51,81 +63,75 @@ function setUserName() {
 // ==========================================
 function initGiftBoxes() {
   const giftBoxes = document.querySelectorAll('.gift-box');
-  const colors = ['#FFB6C1', '#FF69B4', '#FFD700', '#FF69B4', '#FFB6C1'];
+  if (!giftBoxes.length) return;
+
+  const colors = ['#FFB6C1', '#FF69B4', '#FFD700', '#F4A4B8', '#FFE4E1'];
 
   giftBoxes.forEach((box, index) => {
-    // Randomize color
     box.style.background = colors[index % colors.length];
 
-    // Randomize start position and animation duration
-    const startLeft = Math.random() * 80 + 5; // 5% to 85%
-    const duration = Math.random() * 4 + 6; // 6 to 10 seconds
+    const startLeft = Math.random() * 88 + 4; // 4% - 92%
+    const duration = Math.random() * 4 + 6; // 6s - 10s
+    const delay = Math.random() * 4;
 
     box.style.setProperty('--start-left', `${startLeft}%`);
     box.style.animationDuration = `${duration}s`;
-
-    // Randomize rotation speed
-    const rotationSpeed = Math.random() * 30 + 60; // 60 to 90 degrees per second
-    box.style.animationTimingFunction = `cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+    box.style.animationDelay = `-${delay}s`;
   });
 }
 
 // ==========================================
-// 2. MUSIC PLAYER
+// 2. MUSIC PLAYER ("ABOUT YOU")
 // ==========================================
 function initMusicPlayer() {
   const playPauseBtn = document.getElementById('playPauseBtn');
   const muteBtn = document.getElementById('muteBtn');
-  const musicPlayer = document.getElementById('musicPlayer');
+  if (!playPauseBtn || !muteBtn) return;
+
+  const audio = new Audio('./assets/about-you.mp3');
+  audio.loop = true;
+  audio.preload = 'auto';
 
   let isPlaying = false;
   let isMuted = false;
 
-  // Create audio element
-  const audio = new Audio();
-  audio.src = './assets/about-you.mp3';
-  audio.loop = true;
-  audio.preload = 'auto';
-
-  // Check if audio is supported and try to play
-  function tryPlay() {
-    if (isPlaying) {
-      audio.play().catch(() => {
-        // Autoplay prevented - user needs to interact
-        playPauseBtn.textContent = '🎵';
-        isPlaying = false;
-      });
-    } else {
-      audio.pause();
-    }
-  }
-
-  playPauseBtn.addEventListener('click', () => {
-    isPlaying = !isPlaying;
-    playPauseBtn.textContent = isPlaying ? '⏸️' : '🎵';
-    tryPlay();
-  });
-
-  muteBtn.addEventListener('click', () => {
-    isMuted = !isMuted;
+  const syncButtons = () => {
+    playPauseBtn.textContent = isPlaying ? '⏸️' : '▶️';
     muteBtn.textContent = isMuted ? '🔇' : '🔊';
-    audio.muted = isMuted;
-  });
-
-  // Handle user interaction to enable autoplay
-  const enableAutoplay = () => {
-    if (!isPlaying) {
-      isPlaying = true;
-      playPauseBtn.textContent = '⏸️';
-      tryPlay();
-    }
-    // Remove event listeners after first interaction
-    document.removeEventListener('click', enableAutoplay);
-    document.removeEventListener('keydown', enableAutoplay);
   };
 
-  document.addEventListener('click', enableAutoplay);
-  document.addEventListener('keydown', enableAutoplay);
+  const playAudio = () => {
+    audio
+      .play()
+      .then(() => {
+        isPlaying = true;
+        syncButtons();
+      })
+      .catch(() => {
+        isPlaying = false;
+        syncButtons();
+      });
+  };
+
+  playPauseBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      playAudio();
+    } else {
+      audio.pause();
+      isPlaying = false;
+      syncButtons();
+    }
+  });
+
+  muteBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    isMuted = !isMuted;
+    audio.muted = isMuted;
+    syncButtons();
+  });
+
+  syncButtons();
 }
 
 // ==========================================
@@ -135,48 +141,51 @@ function initPhotoGallery() {
   const galleryItems = document.querySelectorAll('.gallery-item');
   const modal = document.querySelector('.modal');
   const modalImg = document.querySelector('.modal-img');
-  const body = document.body;
+  if (!galleryItems.length || !modal || !modalImg) return;
 
-  galleryItems.forEach(item => {
+  let captionEl = modal.querySelector('.modal-caption');
+  if (!captionEl) {
+    captionEl = document.createElement('div');
+    captionEl.className = 'modal-caption';
+    modal.appendChild(captionEl);
+  }
+
+  const closeModal = () => {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      if (!modal.classList.contains('active')) {
+        modal.style.display = 'none';
+      }
+    }, 250);
+  };
+
+  galleryItems.forEach((item) => {
     item.addEventListener('click', () => {
       const img = item.querySelector('img');
-      const caption = item.getAttribute('data-caption');
+      if (!img) return;
 
-      modalImg.src = img.src;
+      modalImg.src = img.currentSrc || img.src;
+      modalImg.alt = img.alt || 'Foto kenangan';
+      captionEl.textContent = item.getAttribute('data-caption') || '';
+
       modal.style.display = 'flex';
-
-      // Add caption
-      let captionEl = modal.querySelector('.modal-caption');
-      if (!captionEl) {
-        captionEl = document.createElement('div');
-        captionEl.className = 'modal-caption';
-        captionEl.textContent = caption;
-        modal.appendChild(captionEl);
-      } else {
-        captionEl.textContent = caption;
-      }
-
-      // Show modal
-      modal.classList.add('active');
-      body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        modal.classList.add('active');
+      });
+      document.body.style.overflow = 'hidden';
     });
   });
 
-  // Close modal on click outside
   modal.addEventListener('click', (e) => {
     if (e.target === modal) {
-      modal.classList.remove('active');
-      body.style.overflow = '';
-      setTimeout(() => { modal.style.display = 'none'; }, 300);
+      closeModal();
     }
   });
 
-  // Close modal with Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('active')) {
-      modal.classList.remove('active');
-      body.style.overflow = '';
-      setTimeout(() => { modal.style.display = 'none'; }, 300);
+      closeModal();
     }
   });
 }
@@ -187,12 +196,14 @@ function initPhotoGallery() {
 function initSurpriseCard() {
   const surpriseBtn = document.querySelector('.surprise-btn');
   const finalQuestion = document.getElementById('finalQuestion');
+  if (!surpriseBtn || !finalQuestion) return;
 
   surpriseBtn.addEventListener('click', () => {
-    // Hide surprise card, show final question
-    surpriseBtn.parentElement.style.display = 'none';
+    if (surpriseBtn.parentElement) {
+      surpriseBtn.parentElement.style.display = 'none';
+    }
     finalQuestion.style.display = 'block';
-    finalQuestion.scrollInto({ behavior: 'smooth' });
+    finalQuestion.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 }
 
@@ -203,191 +214,164 @@ function initFinalQuestion() {
   const btnYes = document.getElementById('btnYes');
   const btnNo = document.getElementById('btnNo');
   const finalQuestion = document.getElementById('finalQuestion');
-  const container = document.querySelector('.container');
+  const container = document.querySelector('.container') || document.body;
 
-  const userName = getUserName(); // Get name from localStorage or prompt
+  if (!btnYes || !btnNo || !finalQuestion) return;
 
   let noClickCount = 0;
-  const maxNoClicks = 5; // After 5 clicks, "iya" button starts growing
+  let yesScale = 1;
+  let noScale = 1;
 
-  // Check if audio context is ready for confetti
-  let audioContextReady = false;
-  try {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (AudioContext) {
-      new AudioContext();
-      audioContextReady = true;
-    }
-  } catch (e) {}
+  const noTexts = [
+    'tidak',
+    'masa tidak? 🥺',
+    'coba klik yang iya dong',
+    'tombol iya makin gede tuh!',
+    'udah nggak bisa nolak lagi 😝',
+    'tinggal pencet iya ya sayang'
+  ];
 
-  // Create confetti canvas
-  const createConfettiCanvas = () => {
+  // Reset ukuran tombol saat halaman dimuat
+  btnYes.style.transform = 'scale(1)';
+  btnYes.style.transformOrigin = 'center';
+  btnNo.style.transform = 'scale(1)';
+
+  const launchConfetti = () => {
+    const oldCanvas = document.getElementById('confetti-canvas');
+    if (oldCanvas) oldCanvas.remove();
+
     const canvas = document.createElement('canvas');
     canvas.id = 'confetti-canvas';
     canvas.style.position = 'fixed';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
+    canvas.style.inset = '0';
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     canvas.style.pointerEvents = 'none';
     canvas.style.zIndex = '9999';
     document.body.appendChild(canvas);
-    return canvas;
-  };
 
-  // Confetti system
-  const launchConfetti = () => {
-    const canvas = createConfettiCanvas();
     const ctx = canvas.getContext('2d');
-    const particles = [];
-    const particleCount = 100;
+    if (!ctx) return;
 
-    function resizeCanvas() {
+    const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-    }
+    };
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', resizeCanvas, { passive: true });
 
-    // Create particle colors - romantic palette
-    const colors = ['#FF69B4', '#FFB6C1', '#FFD700', '#FF1493', '#DA70D6'];
+    const colors = ['#FF69B4', '#FFB6C1', '#FFD700', '#FF1493', '#F8BBD0'];
+    const particles = Array.from({ length: 120 }, () => ({
+      isRect: Math.random() > 0.5,
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speedY: Math.random() * 4 + 2.5,
+      speedX: Math.random() * 3 - 1.5,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.15,
+      opacity: 1
+    }));
 
-    // Initialize particles
-    for (let i = 0; i < particleCount; i++) {
-      const shape = Math.random() > 0.5 ? 'rect' : 'circle';
-
-      particles.push({
-        type: shape,
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height - canvas.height,
-        width: Math.random() * 10 + 5,
-        height: Math.random() * 10 + 5,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        speedY: Math.random() * 10 + 5,
-        speedX: Math.random() * 4 - 2,
-        rotation: Math.random() * 360,
-        rotationSpeed: Math.random() * 5 - 2.5,
-        opacity: 1,
-        fadeSpeed: Math.random() * 0.01 + 0.005,
-      });
-    }
+    let frameId = null;
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let anyVisible = false;
 
-      particles.forEach((p, index) => {
-        // Update position
+      particles.forEach((p) => {
         p.y += p.speedY;
         p.x += p.speedX;
-        p.rotation += p.rotationSpeed;
-        p.opacity -= p.fadeSpeed;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rotation);
-        ctx.globalAlpha = Math.max(0, p.opacity);
-        ctx.fillStyle = p.color;
-
-        if (p.type === 'rect') {
-          ctx.fillRect(-p.width / 2, -p.height / 2, p.width, p.height);
-        } else {
-          ctx.beginPath();
-          const radius = Math.max(0.1, Math.min(p.width, p.height) / 2);
-          ctx.arc(0, 0, radius, 0, Math.PI * 2);
-          ctx.fill();
+        p.angle += p.spin;
+        if (p.y > canvas.height * 0.75) {
+          p.opacity = Math.max(0, p.opacity - 0.02);
         }
 
-        ctx.restore();
+        if (p.y < canvas.height + 40 && p.opacity > 0) {
+          anyVisible = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle = p.color;
+
+          if (p.isRect) {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, Math.min(p.w, p.h) / 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
       });
 
-      if (particles.some(p => p.y < canvas.height + 100)) {
-        requestAnimationFrame(animate);
+      if (anyVisible) {
+        frameId = requestAnimationFrame(animate);
       } else {
-        // Clean up
-        setTimeout(() => { canvas.remove(); }, 1000);
+        window.removeEventListener('resize', resizeCanvas);
+        if (frameId) cancelAnimationFrame(frameId);
+        canvas.remove();
       }
     };
 
     animate();
   };
 
-  // Grow button logic
-  const growButton = (btn) => {
-    const currentFontSize = parseFloat(window.getComputedStyle(btn, null).getPropertyValue('font-size'));
-    const newSize = currentFontSize * 1.15;
-    btn.style.fontSize = `${newSize}px`;
-    btn.style.transition = 'font-size 0.2s';
-  };
+  btnNo.addEventListener('click', () => {
+    noClickCount += 1;
 
-  shrinkButton = (btn) => {
-    const currentFontSize = parseFloat(window.getComputedStyle(btn, null).getPropertyValue('font-size'));
-    const newSize = currentFontSize * 0.9;
-    btn.style.fontSize = `${newSize}px`;
-    btn.style.transition = 'font-size 0.2s';
-  };
+    // Setiap kali "tidak" ditekan, tombol "iya" langsung membesar
+    yesScale = Math.min(3.4, yesScale + 0.35);
+    noScale = Math.max(0.45, noScale - 0.08);
+
+    btnYes.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+    btnYes.style.transform = `scale(${yesScale})`;
+
+    btnNo.style.transition = 'transform 0.25s ease';
+    btnNo.style.transform = `scale(${noScale})`;
+
+    const textIndex = Math.min(noClickCount, noTexts.length - 1);
+    btnNo.textContent = noTexts[textIndex];
+
+    if (noClickCount >= 6) {
+      btnNo.style.display = 'none';
+    }
+  });
 
   btnYes.addEventListener('click', () => {
-    // Show celebration
+    const userName = getUserName();
     finalQuestion.style.display = 'none';
 
-    // Launch confetti
-    if (audioContextReady) {
-      launchConfetti();
-    }
+    launchConfetti();
 
-    // Show final message with user's name
-    const messageContainer = document.createElement('div');
-    messageContainer.style.textAlign = 'center';
-    messageContainer.style.padding = '20px';
-    messageContainer.style.fontFamily = "'Playfair Display', serif";
-    messageContainer.style.color = '#2D3436';
-    messageContainer.innerHTML = `
-      <p style="font-size: 1.8rem; line-height: 1.3;">
-        sayanggg, akuu cintaa samaa kamuuu,jangann tinggalinn akuu yaaa 😕😕
-      </p>
-      <p style="font-size: 1.2rem; margin-top: 10px; font-style: italic; color: #636E72;">
-        💕 Selamat ulang tahun sayang, semoga kamu sehat selalu ya dan sayang sama akuu, aku doain semoga kamu bisa lebih baik kedepannya, jangan lupain aku ya sayang, muwah 💕
-      </p>
-      ${userName !== 'Kasih Sayang' ? `<p style="font-size: 1.5rem; margin-top: 15px; font-weight: bold; color: #FF69B4;">✨ ${userName} sayang! ✨</p>` : ''}
-    `;
-
-    // Remove any existing message
-    const existingMsg = container.querySelector('.final-message');
+    const existingMsg = container.querySelector('.final-celebration-message');
     if (existingMsg) existingMsg.remove();
 
+    const messageContainer = document.createElement('div');
+    messageContainer.className = 'final-celebration-message';
+    messageContainer.style.textAlign = 'center';
+    messageContainer.style.padding = '28px 16px';
+    messageContainer.style.color = '#2D3436';
+
+    const mainLine = document.createElement('p');
+    mainLine.style.fontSize = '1.8rem';
+    mainLine.style.lineHeight = '1.4';
+    mainLine.style.fontWeight = '600';
+    mainLine.textContent = 'sayanggg, akuu cintaa samaa kamuuu,jangann tinggalinn akuu yaaa 😕😕';
+
+    const subLine = document.createElement('p');
+    subLine.style.fontSize = '1.1rem';
+    subLine.style.marginTop = '12px';
+    subLine.style.fontStyle = 'italic';
+    subLine.style.color = '#636E72';
+    subLine.textContent = `Selamat ulang tahun ${userName}, semoga sehat selalu dan selalu bahagia ya.`;
+
+    messageContainer.appendChild(mainLine);
+    messageContainer.appendChild(subLine);
     container.appendChild(messageContainer);
-
-    // Play victory sound if audio is available
-    const victoryAudio = new Audio();
-    victoryAudio.src = './assets/victory.mp3';
-    victoryAudio.play().catch(() => {});
   });
-
-  btnNo.addEventListener('click', () => {
-    noClickCount++;
-
-    // Shrink "tidak" button
-    shrinkButton(btnNo);
-
-    // Grow "iya" button after several clicks
-    if (noClickCount >= maxNoClicks) {
-      growButton(btnYes);
-    }
-
-    // After 3 clicks on "tidak", make it funny text
-    if (noClickCount === 3) {
-      btnNo.textContent = 'Tidak begitu sayang 😅';
-    } else if (noClickCount >= 5) {
-      btnNo.textContent = 'Wkwk cuma ngobrol aja 😂';
-    }
-
-    // Keep "tidak" button visible but smaller
-    btnNo.style.transition = 'all 0.2s';
-  });
-
-  // Reset "iya" button to original size when page reloads/renders fresh
-  btnYes.style.fontSize = '1rem';
-
-  // Initial focus management
-  btnYes.focus();
 }
