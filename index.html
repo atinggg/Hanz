@@ -27,7 +27,25 @@
     <div class="gift-box">🎀</div>
   </div>
 
-  <!-- Kontrol musik latar ("About You" di ./assets/about-you.mp3) -->
+  <!-- Layar pembuka: wajib isi nama dulu -->
+  <div id="introGate" class="intro-gate">
+    <form id="introNameForm" class="intro-card">
+      <p class="eyebrow">Sebelum Mulai</p>
+      <h1 class="intro-title">Masukkan Nama Kamu</h1>
+      <p class="intro-desc">Tulis nama dulu untuk membuka kejutan dan memutar lagu.</p>
+      <input
+        id="introNameInput"
+        type="text"
+        class="intro-input"
+        placeholder="Tulis nama di sini..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="primary-btn full-btn">Buka Kejutan 🎁</button>
+    </form>
+  </div>
+
+  <!-- Kontrol musik latar ("About You") -->
   <div id="musicPlayer" class="music-player" aria-label="Kontrol musik latar">
     <span class="music-title">About You</span>
     <button id="playPauseBtn" type="button" class="music-btn" aria-label="Putar atau jeda musik">
@@ -38,58 +56,49 @@
     </button>
   </div>
 
-  <main class="container">
-    <!-- Input nama (opsional) -->
-    <section class="name-input-section">
-      <form id="nameForm" class="name-form">
-        <label for="nameInput" class="name-label">Nama panggilan</label>
-        <div class="name-row">
-          <input
-            id="nameInput"
-            type="text"
-            class="name-input"
-            placeholder="Tulis nama di sini..."
-            autocomplete="off"
-          />
-          <button type="submit" class="primary-btn">Simpan</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Ucapan pembuka & romantis -->
+  <!-- Halaman utama (terbuka setelah nama dimasukkan) -->
+  <main id="mainContent" class="container" style="display: none;">
     <section class="hero">
       <p class="eyebrow">Selamat Ulang Tahun</p>
-      <h1 class="main-title">Selamat Ulang Tahun, <span id="nameInQuote">Sayang</span></h1>
+      <h2 class="main-title">Selamat Ulang Tahun, <span id="nameInQuote">Sayang</span></h2>
       <p class="romantic-message">
         Di hari istimewa ini, aku cuma mau bilang betapa berartinya kamu buat aku. Setiap hari bersamamu selalu bikin hidup terasa lebih hangat, penuh tawa, dan lebih berwarna. Semoga di usia yang baru ini semua hal baik selalu menyertaimu.
       </p>
     </section>
 
-    <!-- Galeri 4 foto -->
+    <!-- Kartu foto yang bisa digeser -->
     <section class="gallery-section">
       <h2 class="section-title">Empat Kenangan Favorit</h2>
-      <p class="section-subtitle">Klik salah satu foto untuk melihat catatan kecilnya.</p>
+      <p class="section-subtitle">Geser kartu ke kiri atau kanan, atau klik kartu untuk memperbesar.</p>
 
-      <div class="gallery-grid">
-        <figure class="gallery-item" data-caption="Momen sederhana yang selalu bikin aku senyum tiap kali ingat.">
-          <img src="./assets/foto1.jpg" alt="Foto kenangan 1" loading="lazy" />
-          <figcaption>Kenangan 1</figcaption>
-        </figure>
+      <div class="slider-wrapper">
+        <div id="cardTrack" class="card-track">
+          <figure class="gallery-item" data-caption="Momen sederhana yang selalu bikin aku senyum tiap kali ingat.">
+            <img src="./assets/foto1.jpg" alt="Foto kenangan 1" loading="lazy" />
+            <figcaption>Kenangan 1</figcaption>
+          </figure>
 
-        <figure class="gallery-item" data-caption="Terima kasih sudah selalu ada dan nemenin langkahku sampai sekarang.">
-          <img src="./assets/foto2.jpg" alt="Foto kenangan 2" loading="lazy" />
-          <figcaption>Kenangan 2</figcaption>
-        </figure>
+          <figure class="gallery-item" data-caption="Terima kasih sudah selalu ada dan nemenin langkahku sampai sekarang.">
+            <img src="./assets/foto2.jpg" alt="Foto kenangan 2" loading="lazy" />
+            <figcaption>Kenangan 2</figcaption>
+          </figure>
 
-        <figure class="gallery-item" data-caption="Salah satu hari paling seru karena ada kamu di sampingku.">
-          <img src="./assets/foto3.jpg" alt="Foto kenangan 3" loading="lazy" />
-          <figcaption>Kenangan 3</figcaption>
-        </figure>
+          <figure class="gallery-item" data-caption="Salah satu hari paling seru karena ada kamu di sampingku.">
+            <img src="./assets/foto3.jpg" alt="Foto kenangan 3" loading="lazy" />
+            <figcaption>Kenangan 3</figcaption>
+          </figure>
 
-        <figure class="gallery-item" data-caption="Semoga masih banyak foto dan cerita indah lainnya ke depan.">
-          <img src="./assets/foto4.jpg" alt="Foto kenangan 4" loading="lazy" />
-          <figcaption>Kenangan 4</figcaption>
-        </figure>
+          <figure class="gallery-item" data-caption="Semoga masih banyak foto dan cerita indah lainnya ke depan.">
+            <img src="./assets/foto4.jpg" alt="Foto kenangan 4" loading="lazy" />
+            <figcaption>Kenangan 4</figcaption>
+          </figure>
+        </div>
+
+        <div class="slider-controls">
+          <button id="prevCardBtn" type="button" class="nav-btn" aria-label="Kartu sebelumnya">←</button>
+          <div id="sliderDots" class="slider-dots" aria-label="Indikator kartu"></div>
+          <button id="nextCardBtn" type="button" class="nav-btn" aria-label="Kartu berikutnya">→</button>
+        </div>
       </div>
     </section>
 
