@@ -3,13 +3,21 @@
 // ==========================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  initNameHandler();
-  initGiftBoxes();
-  initMusicPlayer();
-  initPhotoGallery();
-  initSurpriseCard();
-  initFinalQuestion();
+  safeRun(initNameHandler);
+  safeRun(initGiftBoxes);
+  safeRun(initMusicPlayer);
+  safeRun(initPhotoGallery);
+  safeRun(initSurpriseCard);
+  safeRun(initFinalQuestion);
 });
+
+function safeRun(fn) {
+  try {
+    fn();
+  } catch (err) {
+    console.warn('Fitur dilewati sementara:', err);
+  }
+}
 
 // ==========================================
 // 0. NAME HANDLER
@@ -70,8 +78,8 @@ function initGiftBoxes() {
   giftBoxes.forEach((box, index) => {
     box.style.background = colors[index % colors.length];
 
-    const startLeft = Math.random() * 88 + 4; // 4% - 92%
-    const duration = Math.random() * 4 + 6; // 6s - 10s
+    const startLeft = Math.random() * 88 + 4;
+    const duration = Math.random() * 4 + 6;
     const delay = Math.random() * 4;
 
     box.style.setProperty('--start-left', `${startLeft}%`);
@@ -219,8 +227,10 @@ function initFinalQuestion() {
   if (!btnYes || !btnNo || !finalQuestion) return;
 
   let noClickCount = 0;
-  let yesScale = 1;
-  let noScale = 1;
+  let yesFontPx = 16;
+  let yesPadY = 13;
+  let yesPadX = 30;
+  let noFontPx = 16;
 
   const noTexts = [
     'tidak',
@@ -231,10 +241,9 @@ function initFinalQuestion() {
     'tinggal pencet iya ya sayang'
   ];
 
-  // Reset ukuran tombol saat halaman dimuat
-  btnYes.style.transform = 'scale(1)';
-  btnYes.style.transformOrigin = 'center';
-  btnNo.style.transform = 'scale(1)';
+  btnYes.style.fontSize = `${yesFontPx}px`;
+  btnYes.style.padding = `${yesPadY}px ${yesPadX}px`;
+  btnNo.style.fontSize = `${noFontPx}px`;
 
   const launchConfetti = () => {
     const oldCanvas = document.getElementById('confetti-canvas');
@@ -324,15 +333,17 @@ function initFinalQuestion() {
   btnNo.addEventListener('click', () => {
     noClickCount += 1;
 
-    // Setiap kali "tidak" ditekan, tombol "iya" langsung membesar
-    yesScale = Math.min(3.4, yesScale + 0.35);
-    noScale = Math.max(0.45, noScale - 0.08);
+    yesFontPx = Math.min(54, yesFontPx + 7);
+    yesPadY = Math.min(44, yesPadY + 6);
+    yesPadX = Math.min(96, yesPadX + 14);
+    noFontPx = Math.max(10, noFontPx - 1);
 
-    btnYes.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
-    btnYes.style.transform = `scale(${yesScale})`;
+    btnYes.style.transition = 'all 0.22s ease';
+    btnYes.style.fontSize = `${yesFontPx}px`;
+    btnYes.style.padding = `${yesPadY}px ${yesPadX}px`;
 
-    btnNo.style.transition = 'transform 0.25s ease';
-    btnNo.style.transform = `scale(${noScale})`;
+    btnNo.style.transition = 'all 0.22s ease';
+    btnNo.style.fontSize = `${noFontPx}px`;
 
     const textIndex = Math.min(noClickCount, noTexts.length - 1);
     btnNo.textContent = noTexts[textIndex];
